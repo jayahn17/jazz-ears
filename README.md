@@ -10,6 +10,9 @@ eras, people, places, instruments and how they changed.
 - **Map** — where jazz lived, era by era, with migration arcs.
 - **Playlists** — one playlist per country, grouped into regional clusters, each track matched to a
   YouTube video.
+- **YouTube Music** — each playlist also opens in YouTube Music. That link goes through the server
+  (`serve.py`, path `ytmusic`), which asks YouTube for the playlist id; it does not work from a
+  plain static host.
 - **Search, ear trainer, vocabulary cards.**
 
 ## Run it
@@ -21,6 +24,32 @@ python3 serve.py 8118
 Then open http://localhost:8118. Any static file server works; `serve.py` adds HTTP Range support,
 which the local audio player needs for seeking. There is no build step and no dependencies to install.
 The map data, fonts, three.js and musician portraits load from public CDNs and Wikipedia at runtime.
+
+## Playlists on YouTube
+
+Every playlist is public on YouTube and YouTube Music.
+
+**Combined**
+- [A history of jazz — all 8 eras in order](https://www.youtube.com/playlist?list=PLbnnyLMHI97s) (63 tracks)
+- [Jazz around the world — all 10 countries](https://www.youtube.com/playlist?list=PLGhfZSApdLVQ) (60 tracks)
+
+**United States, by era**
+1. [Origins (1800s–1910s)](https://www.youtube.com/playlist?list=PLAdHE6If3O98)
+2. [Early Jazz (1910s–1920s)](https://www.youtube.com/playlist?list=PLMUEpyqu8LsE)
+3. [Swing (mid-1930s–mid-1940s)](https://www.youtube.com/playlist?list=PLTzbMNN2KFow)
+4. [Bebop (1940s)](https://www.youtube.com/playlist?list=PLOFpTSfWS_Ms)
+5. [Cool Jazz (late 1940s–1950s)](https://www.youtube.com/playlist?list=PLSP3AmgjFkEw)
+6. [Hard Bop (mid-1950s–1960s)](https://www.youtube.com/playlist?list=PLFXZP3OVx2RY)
+7. [Avant-Garde (1960s–1970s)](https://www.youtube.com/playlist?list=PLY13qu22r848)
+8. [Jazz-Rock Fusion (late 1960s–1980s)](https://www.youtube.com/playlist?list=PLAqTsD6lHJmY)
+
+**Latin America & Caribbean** — [Brazil](https://www.youtube.com/playlist?list=PLRN6ckTHQyaQ) · [Cuba](https://www.youtube.com/playlist?list=PLHttR0oNfWc4) · [Argentina](https://www.youtube.com/playlist?list=PLPxONXh-hAGA)
+
+**Europe** — [France](https://www.youtube.com/playlist?list=PLBe8Nr9MNUEM) · [United Kingdom](https://www.youtube.com/playlist?list=PLdlQXxIM0ThI) · [Norway & Sweden](https://www.youtube.com/playlist?list=PLbUX6pccd7RM) · [Poland](https://www.youtube.com/playlist?list=PLNOlMINRwyFE)
+
+**Africa** — [South Africa](https://www.youtube.com/playlist?list=PLb7dGnMRLQdM) · [Ethiopia](https://www.youtube.com/playlist?list=PLeiY0MeV8MV0)
+
+**Asia** — [Japan](https://www.youtube.com/playlist?list=PLFjovDOU_lcI)
 
 ## What is not in this repository
 

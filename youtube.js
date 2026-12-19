@@ -8,11 +8,11 @@ const YT = {
   "match": "close"
  },
  "WK3 Origins/Memphis Blues.mp3": {
-  "v": "3jn_wYPJN78",
-  "title": "Morton Harvey FIRST SINGER \"Memphis Blues\" by W. C. Handy HISTORIC first BLUES sung on record",
-  "channel": "Tim Gracyk",
-  "secs": 172,
-  "match": "unverified"
+  "v": "4CUkTUZbTpE",
+  "title": "Memphis Blues",
+  "channel": "James Reese Europe's 369th U.S. Infantry \"Hell Fighters\" Band - Topic",
+  "secs": 163,
+  "match": "close"
  },
  "WK3 Origins/Soon One Mornin' (Death Come A-Creepin' In My Room).mp3": {
   "v": "i3sf67o_Z24",
@@ -831,6 +831,34 @@ const YT = {
   "title": "ASAYAKE",
   "channel": "Casiopea 3rd - Topic",
   "secs": 296,
+  "match": "unverified"
+ },
+ "WK8 Hard Bop/Blue Seven.mp3": {
+  "v": "-QtwXvu1uGA",
+  "title": "Sonny Rollins - Blue 7 (Official Audio)",
+  "channel": "Sonny Rollins",
+  "secs": 678,
+  "match": "close"
+ },
+ "WK9 Avant-Garde/First Take.mp3": {
+  "v": "44Gr91bcoRY",
+  "title": "First Take",
+  "channel": "Ornette Coleman",
+  "secs": 1017,
+  "match": "close"
+ },
+ "WK9 Avant-Garde/Dee Dee (Excerpt).mp3": {
+  "v": "9E8-3MAqWrg",
+  "title": "Dee Dee (Live At The Golden Circle, Stockholm/1965)",
+  "channel": "The Ornette Coleman Trio - Topic",
+  "secs": 629,
+  "match": "unverified"
+ },
+ "world/poland/4": {
+  "v": "adTjfKExoW8",
+  "title": "I (Suspended Variations)",
+  "channel": "Tomasz Stanko Quartet - Topic",
+  "secs": 533,
   "match": "unverified"
  }
 };

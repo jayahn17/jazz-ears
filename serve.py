@@ -1,9 +1,39 @@
 #!/usr/bin/env python3
 """Static server with HTTP Range support (needed for seeking in <audio>)."""
-import os, re, sys
+import os, re, sys, urllib.error, urllib.parse, urllib.request
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *a, **k):
+        return None
+
 class H(SimpleHTTPRequestHandler):
+    def do_GET(self):
+        if self.path.startswith('/ytmusic?'):
+            return self.ytmusic()
+        super().do_GET()
+
+    def ytmusic(self):
+        """YouTube Music can't open an unsaved playlist from video ids; youtube.com can.
+        Ask it for the playlist id and forward to the same playlist on YouTube Music."""
+        q = urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query)
+        ids = [i for i in q.get('ids', [''])[0].split(',') if re.fullmatch(r'[\w-]{11}', i)][:50]
+        if not ids:
+            self.send_error(400); return
+        lst = ''
+        try:
+            urllib.request.build_opener(NoRedirect).open(
+                'https://www.youtube.com/watch_videos?video_ids=' + ','.join(ids), timeout=5)
+        except urllib.error.HTTPError as e:
+            loc = e.headers.get('Location') or ''
+            lst = urllib.parse.parse_qs(urllib.parse.urlsplit(loc).query).get('list', [''])[0]
+        except OSError:
+            pass
+        self.send_response(302)
+        self.send_header('Location', 'https://music.youtube.com/watch?v=' + ids[0]
+                         + ('&list=' + lst if re.fullmatch(r'[\w-]+', lst) else ''))
+        self.end_headers()
+
     def send_head(self):
         rng = self.headers.get('Range')
         path = self.translate_path(self.path)

@@ -387,13 +387,20 @@ function playlistClusters(){
  return [us,...world];
 }
 const ytIds=l=>l.tracks.filter(t=>t.yt).map(t=>t.yt.v);
-const ytPlaylistUrl=l=>'https://www.youtube.com/watch_videos?video_ids='+ytIds(l).slice(0,50).join(',');
+
+// Playlists saved on YouTube (public). A list without an entry falls back to an unsaved one built from its video ids.
+const YT_LISTS={'us-origins':'PLAdHE6If3O98','us-early':'PLMUEpyqu8LsE','us-swing':'PLTzbMNN2KFow','us-bebop':'PLOFpTSfWS_Ms','us-cool':'PLSP3AmgjFkEw','us-hardbop':'PLFXZP3OVx2RY','us-avant':'PLY13qu22r848','us-fusion':'PLAqTsD6lHJmY',
+ brazil:'PLRN6ckTHQyaQ',cuba:'PLHttR0oNfWc4',argentina:'PLPxONXh-hAGA',france:'PLBe8Nr9MNUEM',uk:'PLdlQXxIM0ThI',nordic:'PLbUX6pccd7RM',poland:'PLNOlMINRwyFE',southafrica:'PLb7dGnMRLQdM',ethiopia:'PLeiY0MeV8MV0',japan:'PLFjovDOU_lcI'};
+const YT_COMBINED=[['A history of jazz — all 8 eras in order','PLbnnyLMHI97s'],['Jazz around the world — all 10 countries','PLGhfZSApdLVQ']];
+const ytPlaylistUrl=l=>YT_LISTS[l.id]?'https://www.youtube.com/playlist?list='+YT_LISTS[l.id]:'https://www.youtube.com/watch_videos?video_ids='+ytIds(l).slice(0,50).join(',');
+const ytMusicUrl=l=>YT_LISTS[l.id]?'https://music.youtube.com/playlist?list='+YT_LISTS[l.id]:'ytmusic?ids='+ytIds(l).slice(0,50).join(',');
 const ytEmbedUrl=(ids,auto)=>'https://www.youtube-nocookie.com/embed/'+ids[0]+'?rel=0'+(ids.length>1?'&playlist='+ids.slice(1).join(','):'')+(auto?'&autoplay=1':'');
 VIEWS.lists=function(){
  const clusters=playlistClusters(),all=clusters.flatMap(c=>c.lists),open=all.find(l=>l.id===S.get('plOpen',''));
  if(open)return showPlaylist(open);
  const nT=all.reduce((s,l)=>s+l.tracks.length,0),nY=all.reduce((s,l)=>s+ytIds(l).length,0);
  app.append(h('div',{},h('b',{class:'big'},'Playlists by country'),h('div',{class:'mute'},`${all.length} playlists in ${clusters.length} clusters · ${nY} of ${nT} tracks matched to a YouTube video`)));
+ app.append(h('div',{class:'row',style:'margin:10px 0'},YT_COMBINED.map(([n,id])=>h('a',{class:'b',href:'https://music.youtube.com/playlist?list='+id,target:'_blank',rel:'noopener'},'▶ '+n))));
  for(const c of clusters){
   app.append(h('h3',{class:'pl-cluster'},c.cluster,' ',h('span',{class:'yr'},c.lists.length+(c.lists.length===1?' playlist':' playlists'))),
    h('div',{class:'pl-grid'},c.lists.map(l=>h('button',{class:'pl-card',style:l.color?'border-top-color:'+l.color:null,on:{click:()=>{S.set('plOpen',l.id);nav('lists')}}},
@@ -419,6 +426,7 @@ function showPlaylist(l){
  app.append(h('button',{class:'b',on:{click:()=>{S.set('plOpen','');nav('lists')}}},'← All playlists'),
   h('div',{class:'card'},h('div',{class:'big'},l.flag+' '+l.name),h('p',{},l.note),frame,
    h('div',{class:'row',style:'margin:10px 0'},ids.length?h('a',{class:'b p',href:ytPlaylistUrl(l),target:'_blank',rel:'noopener'},'Open playlist on YouTube'):null,
+    ids.length?h('a',{class:'b',href:ytMusicUrl(l),target:'_blank',rel:'noopener'},'Open in YouTube Music'):null,
     h('button',{class:'b',on:{click:()=>navigator.clipboard.writeText(l.tracks.map(t=>t.title+(t.who?' — '+t.who:'')+(t.yt?' — https://youtu.be/'+t.yt.v:'')).join('\n'))}},'Copy track list')),
    l.tracks.map(t=>{const k=t.yt?ids.indexOf(t.yt.v):-1;return h('div',{class:'trk'},h('div',{},h('b',{},t.title),' ',badge(t),h('br'),h('small',{},t.who||'')),
      h('div',{class:'row'},k>=0?h('button',{class:'b',title:'Play in the player above',on:{click:()=>{play(k);frame.scrollIntoView({block:'nearest'})}}},'▶'):null,
